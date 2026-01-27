@@ -208,7 +208,10 @@ def search(request):
         drugs = Drug.objects.filter(
             Q(name__icontains=query) | Q(batch_no__icontains=query))
 
-    context = {'drugs': drugs}
+    # Get all clients for the dropdown
+    clients = Client.objects.all().order_by('name')
+
+    context = {'drugs': drugs, 'clients': clients}
     return render(request, 'Inventory/home.html', context)
 
 
